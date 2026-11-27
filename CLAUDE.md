@@ -10,8 +10,9 @@ tooling (via `uv`) for localization and packaging helpers.
 
 ## Build
 
-Requires CMake > 3.25 and a submodule checkout (`git clone --recurse-submodules`, or
-`git submodule update --init --recursive` after the fact).
+Requires CMake > 3.25. CMake fetches the pinned source dependencies through CPM on the first
+configure; initialize the remaining Git submodules with `git clone --recurse-submodules` or
+`git submodule update --init --recursive`.
 
 ```bash
 cmake -B build -G Ninja -S .
@@ -71,7 +72,7 @@ uv run --locked --no-sync lb-update-clang-format
   Shield-compatible pairing & control protocol Moonlight clients speak; `confighttp` serves the Web UI/config API.
 - `network.cpp/h`, `upnp.cpp/h`, `crypto.cpp/h` — networking, UPnP port mapping, and TLS/certs for pairing.
 - `process.cpp/h` — launching/managing configured applications and games.
-- `display_device.cpp/h` — display mode switching, delegates to the `libdisplaydevice` submodule.
+- `display_device.cpp/h` — display mode switching, delegates to the CPM-provided `libdisplaydevice`.
 - `config.cpp/h` — config file schema, parsing, and defaults; kept in lockstep with `docs/configuration.md` and the
   Web UI's `src_assets/common/assets/web/config.html` / `configs/tabs/General.vue` (see integration tests below).
 - `system_tray.cpp/h` — Qt6-based tray icon, shared across all desktop platforms.
@@ -103,12 +104,13 @@ Vue 3 + Vite + Bootstrap 5. Icons from Lucide and Simple Icons. Multi-page app �
 `template_header_main.html` are shared EJS-templated fragments injected via `vite-plugin-ejs`. Per-tab config UI
 lives in `configs/tabs/`.
 
-### Third-party submodules (`third-party/`)
+### Third-party dependencies
 
-Notable ones: `libdisplaydevice` (display mode switching), `moonlight-common-c` (wire protocol), `inputtino`
-(virtual gamepad/input emulation on Linux), `ViGEmClient` (virtual gamepad on Windows), `tray` (cross-platform
-system tray), `nvapi` (NVIDIA control panel), `Simple-Web-Server`, `lizardbyte-common` (shared LizardByte tooling,
-including GoogleTest and the clang-format/localization scripts used above).
+Most libraries (`libdisplaydevice`, `moonlight-common-c`, `inputtino`, `ViGEmClient`, `tray`, `nvapi`,
+`Simple-Web-Server`, ...) are fetched through CPM and pinned in `package-lock.cmake`; their sources land in
+`<build>/_deps/<name>-src`. Only `third-party/lizardbyte-common` (shared LizardByte tooling, including
+GoogleTest and the clang-format/localization scripts used above), `third-party/dockle`, and the flatpak helper
+submodule under `packaging/linux/flatpak/deps/` are still Git submodules.
 
 ## Conventions (from AGENTS.md — apply repo-wide)
 

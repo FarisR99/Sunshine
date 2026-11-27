@@ -12,8 +12,9 @@ of the span (e.g. a dummy-plug display) while the other half (a TV) stays local.
 
 ## Build (MSYS2 UCRT64)
 
-It reuses the NVAPI headers vendored in the Sunshine repo (`third-party/nvapi`), so no separate
-NVAPI download is needed.
+It reuses the NVAPI headers that Sunshine fetches through CPM, so no separate NVAPI download is
+needed once `cmake-build-*` (Windows) or `build` has been configured at least once. Alternatively
+pass `-DNVAPI_DIR=<path to NVAPI headers>`.
 
 ```bash
 cd contrib/nvidia-surround-toggle
